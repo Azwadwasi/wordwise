@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wordwise</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar hidden" id="topbar">
+        <span class="topbar-name">WORDWISE</span>
+        <span class="topbar-streak" id="topbar-streak">🔥 7 day streak</span>
+      </header>
+
+      <section class="page show title-page" id="pg-title">
+        <div class="title-wrap">
+          <div class="title-badge">WORDWISE</div>
+          <h1 class="title-main">Learn one new word every day.</h1>
+          <p class="title-sub">Build vocabulary in 5-minute micro lessons and quizzes.</p>
+          <button class="home-btn title-btn" id="btn-title-start">Get started</button>
+          <button class="share-btn title-btn" id="btn-title-signin">I already have an account</button>
+        </div>
+      </section>
+
+      <section class="page auth-page" id="pg-auth">
+        <div class="auth-wrap">
+          <h2 class="auth-title" id="auth-title">Sign in</h2>
+          <p class="auth-sub" id="auth-sub">Welcome back to Wordwise.</p>
+          <form class="auth-form" id="auth-form">
+            <label class="auth-label auth-name-row" id="auth-name-row">
+              Name
+              <input class="auth-input" id="auth-name" type="text" autocomplete="name" />
+            </label>
+            <label class="auth-label">
+              Email
+              <input class="auth-input" id="auth-email" type="email" autocomplete="email" required />
+            </label>
+            <label class="auth-label">
+              Password
+              <input class="auth-input" id="auth-password" type="password" autocomplete="current-password" required />
+            </label>
+            <p class="auth-error" id="auth-error"></p>
+            <button class="home-btn title-btn" id="auth-submit" type="submit">Sign in</button>
+          </form>
+          <button class="link-btn" id="auth-toggle">Need an account? Create one</button>
+          <button class="back link-btn" id="btn-auth-back">← back</button>
+        </div>
+      </section>
+
+      <section class="page" id="pg-home">
+        <div class="home-head">
+          <div class="home-date">Thursday, April 16</div>
+          <div class="home-title">Today's words</div>
+          <div class="home-sub">3 words · ~5 min</div>
+        </div>
+        <div class="pips">
+          <div class="pip done"></div>
+          <div class="pip cur"></div>
+          <div class="pip"></div>
+        </div>
+        <div class="wlist">
+          <div class="wrow">
+            <div>
+              <div class="wrow-lbl">WORD 1</div>
+              <div class="wrow-name">Sonder</div>
+              <div class="wrow-pos">noun</div>
+            </div>
+            <span class="badge b-done">Done</span>
+          </div>
+          <div class="wrow" id="btn-start-intro">
+            <div>
+              <div class="wrow-lbl">WORD 2</div>
+              <div class="wrow-name">Petrichor</div>
+              <div class="wrow-pos">noun</div>
+            </div>
+            <span class="badge b-go">Start</span>
+          </div>
+          <div class="wrow off">
+            <div>
+              <div class="wrow-lbl">WORD 3</div>
+              <div class="wrow-name">???</div>
+              <div class="wrow-pos">unlocks after word 2</div>
+            </div>
+            <span class="badge b-lock">Locked</span>
+          </div>
+        </div>
+        <div class="weekly">
+          <div>
+            <div class="wk-lbl">THIS WEEK</div>
+            <div class="wk-title">Weekly recap</div>
+            <div class="wk-sub">Sunday · 7 words</div>
+          </div>
+          <div class="wk-n">1/7</div>
+        </div>
+      </section>
+
+      <section class="page" id="pg-intro">
+        <div class="intro-head">
+          <button class="back" id="btn-intro-back">← back</button>
+          <div class="card-counter-row">
+            <span class="card-ctr" id="card-ctr">CARD 1 OF 4</span>
+            <span class="card-hint">tap card to flip</span>
+          </div>
+          <div class="cdots" id="cdots"></div>
+        </div>
+        <div class="card-area">
+          <div class="flip-wrap">
+            <div class="flip-inner" id="flip-inner">
+              <div class="cface front-face" id="cf-front"></div>
+              <div class="cface back-face" id="cf-back"></div>
+            </div>
+          </div>
+          <div class="card-btns">
+            <button class="cbtn" id="btn-prev">← prev</button>
+            <button class="cbtn primary" id="btn-next">next →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="pg-quiz">
+        <div class="quiz-head">
+          <div class="quiz-top">
+            <span class="q-tag">QUESTION <span id="q-num">1</span> OF 5</span>
+            <div class="timer-pill" id="timer-pill">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2" />
+                <path d="M6 3.5V6l1.5 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+              <span id="timer-val">15</span>s
+            </div>
+          </div>
+          <div class="qprog"><div class="qprog-fill" id="qprog-fill" style="width: 20%"></div></div>
+          <div class="pts-line" id="pts-line"></div>
+        </div>
+        <div class="quiz-body">
+          <div class="q-ref">Testing: <strong>petrichor</strong></div>
+          <div class="q-instr">Pick the sentence that uses "petrichor" most naturally.</div>
+          <div class="opts" id="opts"></div>
+          <div class="fb" id="fb"></div>
+          <button class="next-btn" id="next-q-btn">Next →</button>
+        </div>
+      </section>
+
+      <section class="page" id="pg-result">
+        <div class="result-body">
+          <div class="res-circle">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+              <path d="M7 15l6 6L23 9" stroke="#378ADD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="res-pts" id="res-pts">0</div>
+          <div class="res-pts-lbl">points</div>
+          <div class="res-acc" id="res-acc">0 / 5 correct</div>
+          <div class="res-div"></div>
+          <div class="res-row"><span class="res-lbl">Word</span><span class="res-val">petrichor</span></div>
+          <div class="res-row"><span class="res-lbl">Speed bonus</span><span class="res-val" id="res-speed">+0</span></div>
+          <div class="res-row"><span class="res-lbl">Accuracy bonus</span><span class="res-val" id="res-acc2">+0</span></div>
+          <div class="res-div"></div>
+          <div class="res-def">The pleasant earthy smell after rain falls on dry ground.</div>
+          <button class="share-btn" id="share-btn">Share my score</button>
+          <button class="home-btn" id="btn-res-home">Back to today's words</button>
+          <button class="link-btn" id="btn-logout">Sign out</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
